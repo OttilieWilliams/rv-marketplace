@@ -9,10 +9,6 @@ RSpec.describe "RVListings", type: :request do
     { "Authorization" => "Bearer #{user.api_token}" }
   end
 
-  def json
-    JSON.parse(response.body)
-  end
-
   describe "GET /listings" do
     it "returns all listings without auth" do
       get "/listings"

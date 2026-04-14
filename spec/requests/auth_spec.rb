@@ -31,7 +31,4 @@ RSpec.describe "Auth", type: :request do
     end
   end
 
-  def json
-    JSON.parse(response.body)
-  end
 end

@@ -1,0 +1,277 @@
+---
+openapi: 3.0.1
+info:
+  title: RV Marketplace API
+  version: v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+- bearerAuth: []
+paths:
+  "/auth/register":
+    post:
+      summary: Register a new user
+      tags:
+      - Auth
+      security: []
+      parameters: []
+      responses:
+        '201':
+          description: user created
+        '422':
+          description: invalid params
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Alice Nguyen
+                email:
+                  type: string
+                  example: alice@example.com
+              required:
+              - name
+              - email
+  "/auth/login":
+    post:
+      summary: Log in and retrieve token
+      tags:
+      - Auth
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: login successful
+        '401':
+          description: unknown email
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: alice@example.com
+              required:
+              - email
+  "/listings/{listing_id}/bookings":
+    parameters:
+    - name: listing_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    post:
+      summary: Create a booking
+      tags:
+      - Bookings
+      description: Creates a booking request on a listing. The authenticated user
+        becomes the hirer. The listing owner cannot book their own listing.
+      security:
+      - bearerAuth: []
+      parameters: []
+      responses:
+        '201':
+          description: booking created with status pending
+        '403':
+          description: forbidden — listing owner cannot book their own listing
+        '401':
+          description: unauthorized — no valid Bearer token provided
+        '422':
+          description: invalid params — end_date must be after start_date
+        '404':
+          description: listing not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                  example: '2026-06-01'
+                end_date:
+                  type: string
+                  format: date
+                  example: '2026-06-07'
+              required:
+              - start_date
+              - end_date
+  "/bookings":
+    get:
+      summary: List bookings for current user
+      tags:
+      - Bookings
+      description: Returns all bookings where the authenticated user is either the
+        hirer or the listing owner.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: bookings returned
+        '401':
+          description: unauthorized — no valid Bearer token provided
+  "/bookings/{id}/confirm":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    patch:
+      summary: Confirm a booking
+      tags:
+      - Bookings
+      description: Confirms a booking request. Only the owner of the listing may do
+        this.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: booking confirmed
+        '403':
+          description: forbidden — authenticated user is not the listing owner
+        '401':
+          description: unauthorized — no valid Bearer token provided
+        '404':
+          description: booking not found
+  "/bookings/{id}/reject":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    patch:
+      summary: Reject a booking
+      tags:
+      - Bookings
+      description: Rejects a booking request. Only the owner of the listing may do
+        this.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: booking rejected
+        '403':
+          description: forbidden — authenticated user is not the listing owner
+        '401':
+          description: unauthorized — no valid Bearer token provided
+  "/listings":
+    get:
+      summary: List all listings
+      tags:
+      - Listings
+      description: Returns all RV listings. No authentication required.
+      security: []
+      responses:
+        '200':
+          description: listings returned
+    post:
+      summary: Create a listing
+      tags:
+      - Listings
+      description: Creates a new RV listing owned by the authenticated user.
+      security:
+      - bearerAuth: []
+      parameters: []
+      responses:
+        '201':
+          description: listing created
+        '401':
+          description: unauthorized — no valid Bearer token provided
+        '422':
+          description: invalid params
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Classic Airstream
+                description:
+                  type: string
+                  example: A beautiful restored trailer.
+                location:
+                  type: string
+                  example: Byron Bay, NSW
+                price_per_day:
+                  type: number
+                  example: 195.0
+              required:
+              - title
+              - description
+              - location
+              - price_per_day
+  "/listings/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Get a listing
+      tags:
+      - Listings
+      description: Returns a single RV listing. No authentication required.
+      security: []
+      responses:
+        '200':
+          description: listing returned
+        '404':
+          description: listing not found
+    patch:
+      summary: Update a listing
+      tags:
+      - Listings
+      description: Updates a listing. Only the owner of the listing may do this.
+      security:
+      - bearerAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: listing updated
+        '403':
+          description: forbidden — authenticated user is not the listing owner
+        '401':
+          description: unauthorized — no valid Bearer token provided
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                location:
+                  type: string
+                price_per_day:
+                  type: number
+    delete:
+      summary: Delete a listing
+      tags:
+      - Listings
+      description: Permanently deletes a listing. Only the owner of the listing may
+        do this.
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: listing deleted
+        '403':
+          description: forbidden — authenticated user is not the listing owner
+        '401':
+          description: unauthorized — no valid Bearer token provided

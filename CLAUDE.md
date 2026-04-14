@@ -8,7 +8,8 @@ send messages, and request bookings.
 
 This is a technical test submission. The goal is clean, readable, idiomatic
 Rails code. Do not add features, abstractions, or gems beyond what is
-specified here.
+specified here. Follow standard Rails conventions throughout — when in doubt,
+prefer the Rails way over clever alternatives.
 
 ---
 

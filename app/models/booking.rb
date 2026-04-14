@@ -8,7 +8,7 @@ class Booking < ApplicationRecord
   validate :end_date_after_start_date
 
   scope :for_user, ->(user) {
-    joins(:rv_listing).where(hirer: user).or(joins(:rv_listing).where(rv_listings: { owner_id: user.id }))
+    where(hirer: user).or(where(rv_listing: user.rv_listings))
   }
 
   private

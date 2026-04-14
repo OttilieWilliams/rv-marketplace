@@ -1,4 +1,4 @@
-class CreateRvListings < ActiveRecord::Migration[8.1]
+class CreateRVListings < ActiveRecord::Migration[8.1]
   def change
     create_table :rv_listings do |t|
       t.string :title, null: false

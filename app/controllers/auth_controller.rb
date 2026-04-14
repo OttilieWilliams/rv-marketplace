@@ -11,6 +11,8 @@ class AuthController < ApplicationController
     end
   end
 
+  # Note: login is email-only as the spec does not include a password field.
+  # In a production system this would require password verification.
   def login
     user = User.find_by(email: login_params[:email])
     if user

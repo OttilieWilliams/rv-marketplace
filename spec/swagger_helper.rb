@@ -1,4 +1,5 @@
 require 'rails_helper'
+require 'rswag/specs'
 
 RSpec.configure do |config|
   config.openapi_root = Rails.root.join('swagger').to_s

@@ -27,12 +27,12 @@ group :development, :test do
   gem "brakeman", require: false
 end
 
-group :test do
+group :development, :test do
+  gem "rswag-api"
+  gem "rswag-ui"
   gem "rswag-specs"
 end
 
 group :development do
-  gem "rswag-api"
-  gem "rswag-ui"
   gem "rubocop-rails-omakase", require: false
 end

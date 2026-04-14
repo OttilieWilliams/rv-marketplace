@@ -23,11 +23,13 @@ docker-compose up
 
 The app will be available at http://localhost:3000.
 
-> **Note:** The Docker setup runs in development mode for simplicity, which means no `RAILS_MASTER_KEY` or `SECRET_KEY_BASE` is required. Switching to production mode would require one of those to be set.
+Seed data includes four users (alice, bob, cara, dan — all `@example.com`), seven RV listings, bookings in all three statuses, and a sample message thread.
+
+> **Note:** The Docker setup runs in development mode. For production, set `RAILS_MASTER_KEY` in `.env`.
 
 ## Getting started locally
 
-**Prerequisites:** Ruby 3.2, PostgreSQL
+**Prerequisites:** Ruby 3.2, Bundler 2+, PostgreSQL
 
 ```bash
 bundle install
@@ -37,6 +39,12 @@ rails server
 
 ## Running the test suite
 
+With Docker:
+```bash
+docker compose exec -e RAILS_ENV=test app bundle exec rspec
+```
+
+Locally:
 ```bash
 bundle exec rspec
 ```

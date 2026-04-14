@@ -9,10 +9,6 @@ RSpec.describe "Bookings", type: :request do
     { "Authorization" => "Bearer #{user.api_token}" }
   end
 
-  def json
-    JSON.parse(response.body)
-  end
-
   describe "POST /listings/:listing_id/bookings" do
     let(:valid_params) { { start_date: Date.today + 7, end_date: Date.today + 14 } }
 

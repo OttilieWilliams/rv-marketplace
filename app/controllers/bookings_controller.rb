@@ -19,13 +19,19 @@ class BookingsController < ApplicationController
   end
 
   def confirm
-    @booking.update!(status: "confirmed")
-    render json: BookingSerializer.new(@booking).serializable_hash
+    if @booking.update(status: "confirmed")
+      render json: BookingSerializer.new(@booking).serializable_hash
+    else
+      render json: { errors: @booking.errors }, status: :unprocessable_entity
+    end
   end
 
   def reject
-    @booking.update!(status: "rejected")
-    render json: BookingSerializer.new(@booking).serializable_hash
+    if @booking.update(status: "rejected")
+      render json: BookingSerializer.new(@booking).serializable_hash
+    else
+      render json: { errors: @booking.errors }, status: :unprocessable_entity
+    end
   end
 
   private
