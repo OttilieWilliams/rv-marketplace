@@ -98,7 +98,7 @@ Do not add rate limiting to any other endpoints.
 - title: string, presence validated
 - description: text, presence validated
 - location: string, presence validated
-- price_per_day: decimal, presence + numericality (> 0) validated
+- price_per_day: decimal, presence validated
 - belongs_to :owner, class_name: "User"
 - has_many :bookings, dependent: :destroy
 - has_many :messages, dependent: :destroy
@@ -170,10 +170,6 @@ GET    /bookings                        — auth required; returns bookings for 
 PATCH  /bookings/:id/confirm            — auth required; listing owner only
 PATCH  /bookings/:id/reject             — auth required; listing owner only
 
-### Messages
-POST   /listings/:listing_id/messages   — auth required
-GET    /listings/:listing_id/messages   — auth required
-
 ---
 
 ## Query hygiene — avoid N+1 queries
@@ -194,7 +190,6 @@ Apply this rule consistently:
 
 - ListingsController#index  → includes(:owner)
 - BookingsController#index  → includes(:rv_listing, :hirer)
-- MessagesController#index  → includes(:user)
 
 Additionally, add HTTP cache headers to the public listings index endpoint
 to signal caching awareness:
@@ -225,7 +220,6 @@ Serializers to create:
 - UserSerializer — id, name, email (never expose api_token)
 - RVListingSerializer — all fields, belongs_to owner
 - BookingSerializer — all fields, belongs_to hirer, belongs_to rv_listing
-- MessageSerializer — id, content, created_at, belongs_to user
 
 ---
 
@@ -385,8 +379,7 @@ No framework. Plain JS fetch(). No authentication UI needed.
 6. ApplicationController authentication + skip rules
 7. Listings controller (CRUD + auth guards + includes + expires_in)
 8. Bookings controller (includes on index)
-9. Messages controller (includes on index)
-10. Serializers wired up across all controllers
+9. Serializers wired up across all controllers
 11. RSpec model specs
 12. RSpec request specs (happy + sad paths)
 13. Rswag integration specs + swaggerize

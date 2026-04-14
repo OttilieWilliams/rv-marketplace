@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RV Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <header class="bg-white border-b border-gray-200 px-6 py-4 mb-8">
+    <h1 class="text-2xl font-semibold text-gray-900 tracking-tight">RV Marketplace</h1>
+    <p class="text-sm text-gray-500 mt-1">Find your perfect RV rental</p>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6">
+    <div id="listings" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <p id="error" class="hidden text-center text-red-500 mt-12">Failed to load listings. Is the API running?</p>
+  </main>
+
+  <template id="card-template">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200">
+      <div class="bg-gradient-to-br from-amber-100 to-orange-100 h-44 flex items-center justify-center">
+        <span class="text-5xl">🚐</span>
+      </div>
+      <div class="p-4">
+        <h2 class="font-semibold text-gray-900 text-base leading-snug line-clamp-2 card-title"></h2>
+        <p class="text-gray-500 text-sm mt-1 card-location"></p>
+        <p class="text-gray-900 font-bold text-lg mt-3 card-price"></p>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    async function loadListings() {
+      try {
+        const response = await fetch('/listings');
+        if (!response.ok) throw new Error();
+        const { data } = await response.json();
+
+        const container = document.getElementById('listings');
+        const template = document.getElementById('card-template');
+
+        data.forEach(listing => {
+          const { title, location, price_per_day } = listing.attributes;
+          const card = template.content.cloneNode(true);
+          card.querySelector('.card-title').textContent = title;
+          card.querySelector('.card-location').textContent = location;
+          card.querySelector('.card-price').textContent = `$${parseFloat(price_per_day).toFixed(2)} / day`;
+          container.appendChild(card);
+        });
+      } catch {
+        document.getElementById('error').classList.remove('hidden');
+      }
+    }
+
+    loadListings();
+  </script>
+
+</body>
+</html>
