@@ -1,7 +1,7 @@
 class RVListingsController < ApplicationController
-  skip_before_action :authenticate_user!, only: [:index, :show]
-  before_action :set_listing, only: [:show, :update, :destroy]
-  before_action :require_listing_owner!, only: [:update, :destroy]
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
+  before_action :set_listing, only: [ :show, :update, :destroy ]
+  before_action :require_listing_owner!, only: [ :update, :destroy ]
 
   def index
     @listings = RVListing.includes(:owner).all

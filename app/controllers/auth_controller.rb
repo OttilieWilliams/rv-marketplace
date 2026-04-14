@@ -1,6 +1,6 @@
 class AuthController < ApplicationController
   skip_before_action :authenticate_user!
-  rate_limit to: 10, within: 1.minute, only: [:login]
+  rate_limit to: 10, within: 1.minute, only: [ :login ]
 
   def register
     user = User.new(register_params)

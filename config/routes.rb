@@ -7,11 +7,11 @@ Rails.application.routes.draw do
   post "auth/register", to: "auth#register"
   post "auth/login",    to: "auth#login"
 
-  resources :listings, controller: "rv_listings", only: [:index, :show, :create, :update, :destroy] do
-    resources :bookings, only: [:create]
+  resources :listings, controller: "rv_listings", only: [ :index, :show, :create, :update, :destroy ] do
+    resources :bookings, only: [ :create ]
   end
 
-  resources :bookings, only: [:index] do
+  resources :bookings, only: [ :index ] do
     member do
       patch :confirm
       patch :reject

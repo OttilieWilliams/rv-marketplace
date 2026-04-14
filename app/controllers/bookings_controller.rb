@@ -1,8 +1,8 @@
 class BookingsController < ApplicationController
-  before_action :set_listing, only: [:create]
-  before_action :require_not_owner!, only: [:create]
-  before_action :set_booking, only: [:confirm, :reject]
-  before_action :require_listing_owner!, only: [:confirm, :reject]
+  before_action :set_listing, only: [ :create ]
+  before_action :require_not_owner!, only: [ :create ]
+  before_action :set_booking, only: [ :confirm, :reject ]
+  before_action :require_listing_owner!, only: [ :confirm, :reject ]
 
   def index
     @bookings = Booking.for_user(@current_user).includes(:rv_listing, :hirer)
