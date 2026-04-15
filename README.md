@@ -4,7 +4,7 @@ A RESTful API built in Ruby on Rails (API mode) for a two-sided RV rental market
 
 ## Tech stack
 
-- Ruby 3.2 / Rails 8
+- Ruby 3.3 / Rails 8
 - PostgreSQL
 - jsonapi-serializer
 - RSpec + FactoryBot + Shoulda-Matchers
@@ -29,7 +29,7 @@ Seed data includes four users (alice, bob, cara, dan — all `@example.com`), se
 
 ## Getting started locally
 
-**Prerequisites:** Ruby 3.2, Bundler 2+, PostgreSQL
+**Prerequisites:** Ruby 3.3, Bundler 2+, PostgreSQL
 
 ```bash
 bundle install

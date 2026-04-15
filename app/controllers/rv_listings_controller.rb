@@ -18,7 +18,7 @@ class RVListingsController < ApplicationController
     if @listing.save
       render json: RVListingSerializer.new(@listing).serializable_hash, status: :created
     else
-      render json: { errors: @listing.errors }, status: :unprocessable_entity
+      render json: { errors: @listing.errors }, status: :unprocessable_content
     end
   end
 
@@ -26,7 +26,7 @@ class RVListingsController < ApplicationController
     if @listing.update(listing_params)
       render json: RVListingSerializer.new(@listing).serializable_hash
     else
-      render json: { errors: @listing.errors }, status: :unprocessable_entity
+      render json: { errors: @listing.errors }, status: :unprocessable_content
     end
   end
 

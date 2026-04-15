@@ -30,7 +30,7 @@ RSpec.describe "Bookings", type: :request do
 
     it "returns 422 with invalid params" do
       post "/listings/#{listing.id}/bookings", params: { start_date: Date.today + 14, end_date: Date.today + 7 }, headers: auth_headers(hirer)
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "returns 404 for a missing listing" do

@@ -46,7 +46,7 @@ RSpec.describe "RVListings", type: :request do
 
     it "returns 422 with invalid params" do
       post "/listings", params: { title: "" }, headers: auth_headers(owner)
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 

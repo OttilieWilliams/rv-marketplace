@@ -15,7 +15,7 @@ prefer the Rails way over clever alternatives.
 
 ## Tech stack
 
-- Ruby on Rails 8, API mode
+- Ruby 3.3 / Rails 8, API mode
 - PostgreSQL
 - has_secure_token for authentication (no Devise, no JWT gems)
 - jsonapi-serializer for response serialization

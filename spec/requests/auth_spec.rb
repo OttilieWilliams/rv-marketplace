@@ -12,7 +12,7 @@ RSpec.describe "Auth", type: :request do
 
     it "returns 422 when params are invalid" do
       post "/auth/register", params: { name: "" }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 

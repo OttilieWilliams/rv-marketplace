@@ -14,7 +14,7 @@ class BookingsController < ApplicationController
     if @booking.save
       render json: BookingSerializer.new(@booking).serializable_hash, status: :created
     else
-      render json: { errors: @booking.errors }, status: :unprocessable_entity
+      render json: { errors: @booking.errors }, status: :unprocessable_content
     end
   end
 
@@ -22,7 +22,7 @@ class BookingsController < ApplicationController
     if @booking.update(status: "confirmed")
       render json: BookingSerializer.new(@booking).serializable_hash
     else
-      render json: { errors: @booking.errors }, status: :unprocessable_entity
+      render json: { errors: @booking.errors }, status: :unprocessable_content
     end
   end
 
@@ -30,7 +30,7 @@ class BookingsController < ApplicationController
     if @booking.update(status: "rejected")
       render json: BookingSerializer.new(@booking).serializable_hash
     else
-      render json: { errors: @booking.errors }, status: :unprocessable_entity
+      render json: { errors: @booking.errors }, status: :unprocessable_content
     end
   end
 

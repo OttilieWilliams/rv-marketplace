@@ -7,7 +7,7 @@ class AuthController < ApplicationController
     if user.save
       render json: { api_token: user.api_token }, status: :created
     else
-      render json: { errors: user.errors }, status: :unprocessable_entity
+      render json: { errors: user.errors }, status: :unprocessable_content
     end
   end
 
