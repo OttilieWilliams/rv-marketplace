@@ -55,6 +55,10 @@ To regenerate the OpenAPI documentation after changing integration specs:
 bundle exec rails rswag:specs:swaggerize
 ```
 
+## Frontend
+
+A single-page frontend is available at http://localhost:3000 — it fetches the listings on load and renders them as a responsive card grid.
+
 ## API documentation
 
 Once the app is running, the Swagger UI is available at:
